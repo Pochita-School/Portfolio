@@ -250,3 +250,5 @@ body.menu-open .menu-links a:nth-child(3) span { transition-delay: .41s, 0s; }
 /* 메뉴 4·5번째 링크도 순서대로 올라오게 */
 body.menu-open .menu-links a:nth-child(4) span { transition-delay: .49s, 0s; }
 body.menu-open .menu-links a:nth-child(5) span { transition-delay: .57s, 0s; }
+/* 유튜브 쇼릴: 16:9로 화면 안에 꽉 차게 */
+.player .yt { width: min(100%, 1600px, calc(88vh * 16 / 9)); aspect-ratio: 16 / 9; border: 0; background: #000; }

@@ -6,7 +6,7 @@
 const SITE = {
   name: "포치타",                     // 왼쪽 위 이름
   title: ["Make it", "move"], // 첫 화면 큰 글자 (줄마다 하나씩)
-  reel: "assets/showreel.mp4",        // ▶ 버튼을 누르면 나오는 쇼릴 영상 (없으면 그대로 두기)
+  reel: "https://youtu.be/kvjKw9RhE6k",   // ▶ 버튼을 누르면 나오는 쇼릴 영상 (유튜브 링크 또는 mp4 파일)
   email: "schoolmin04@gmail.com",
   instagram: "",   // 내 인스타 주소 전체를 넣기 (예: "https://instagram.com/내아이디"). 비워 두면 글자만 보이고 연결은 안 돼요
   youtube: "",     // 내 유튜브 채널 주소 전체를 넣기. 비워 두면 글자만 보이고 연결은 안 돼요

@@ -92,8 +92,30 @@
 
   /* ---------- 영상 크게 보기 ---------- */
   const player = $("player"), pv = $("playerVideo");
-  const openVideo = (src) => { pv.src = src; player.hidden = false; pv.play().catch(() => {}); };
-  const closeVideo = () => { pv.pause(); pv.removeAttribute("src"); pv.load(); player.hidden = true; };
+  // 유튜브 링크면 유튜브 플레이어로, 아니면 mp4 파일로 재생해요
+  const ytId = (u) => { const m = String(u || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : null; };
+  let yt = null;
+  const openVideo = (src) => {
+    if (!src) return;
+    const id = ytId(src);
+    if (id) {
+      pv.hidden = true;
+      yt = document.createElement("iframe");
+      yt.className = "yt";
+      yt.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+      yt.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media";
+      yt.allowFullscreen = true;
+      yt.title = "쇼릴 영상";
+      pv.after(yt);
+      player.hidden = false;
+      return;
+    }
+    pv.hidden = false; pv.src = src; player.hidden = false; pv.play().catch(() => {});
+  };
+  const closeVideo = () => {
+    if (yt) { yt.remove(); yt = null; }
+    pv.pause(); pv.removeAttribute("src"); pv.load(); player.hidden = true;
+  };
   $("closePlayer").addEventListener("click", closeVideo);
   player.addEventListener("click", (e) => { if (e.target === player) closeVideo(); });
   addEventListener("keydown", (e) => { if (e.key === "Escape" && !player.hidden) closeVideo(); });
