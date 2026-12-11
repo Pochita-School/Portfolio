@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minsu Choi — Portfolio</title>
+  <meta name="claude:search" content="모션그래픽 디자이너의 시네마틱 쇼릴형 포트폴리오 웹사이트. 숫자가 올라가는 로딩 화면, 마우스를 따라 움직이는 빛과 영화 화면비 검은 띠가 있는 첫 화면, 스크롤하면 옆으로 흐르는 큰 작품 프레임, 거대한 연락 문구로 이루어져 있습니다.">
+  <meta name="description" content="Motion graphics · 3D · Interface portfolio">
+
+  <!-- 폰트: 한글 Pretendard + 영문 Archivo(가로로 넓은 굵은 글꼴) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,500;125,700;125,900&display=swap">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="loading">
+
+  <!-- ⓪ 로딩 화면: 숫자가 000 → 100 으로 올라가고 막이 걷혀요 -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="ld-num" id="ldNum">000</div>
+    <div class="ld-bar"><i id="ldBar"></i></div>
+  </div>
+
+  <!-- ① 첫 화면 -->
+  <section class="hero" id="top">
+    <canvas class="light" id="light"></canvas>   <!-- 마우스를 따라오는 빛 -->
+    <canvas class="trail" id="trail" aria-hidden="true"></canvas>   <!-- 하프톤(망점) 마우스 자국, 첫 화면에만 -->
+    <div class="grain"></div>                     <!-- 필름 그레인 -->
+    <div class="vignette"></div>                  <!-- 가장자리 어둡게 -->
+
+    <!-- 영화 화면비 검은 띠 (로딩 후 열림) -->
+    <div class="lb lb-top"></div>
+    <div class="lb lb-bot"></div>
+
+    <header class="top">
+      <a href="#top" id="siteName">MINSU CHOI</a>
+    </header>
+
+    <h1 class="title" id="heroTitle"></h1>
+
+    <button class="play" id="playReel" aria-label="쇼릴 재생"><span>Play reel</span></button>
+
+    <div class="hud hud-l"><span class="rec"></span>REC <span id="timecode">00:00:00:00</span></div>
+    <div class="hud hud-r">2.39 : 1 &nbsp;·&nbsp; 24 FPS</div>
+    <div class="scroll-cue"><i></i></div>
+  </section>
+
+  <!-- 흐르는 띠 -->
+  <div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+
+  <!-- ② 작품: 아래로 스크롤하면 옆으로 흘러가요 -->
+  <section class="work" id="work">
+    <div class="pin">
+      <div class="work-head">
+        <span>Selected work</span>
+        <span id="count"></span>
+      </div>
+      <div class="track" id="track"></div>
+      <div class="progress"><i id="prog"></i></div>
+    </div>
+  </section>
+
+  <!-- ②-2 작품 목록 -->
+  <section class="index" id="index">
+    <div class="index-head"><span>Index</span><span id="idxCount"></span></div>
+    <ul class="index-list" id="idxList"></ul>
+  </section>
+
+  <!-- ②-3 장면 모음: 망점이 걷히며 드러나고, 좌우로 움직이면 장면이 넘어가요 -->
+  <section class="stills" id="stills">
+    <div class="index-head"><span>Stills</span><span id="stCount"></span></div>
+    <div class="stills-grid" id="stGrid"></div>
+  </section>
+
+  <!-- ③ 연락 -->
+  <footer class="end" id="contact">
+    <canvas class="light" id="light2"></canvas>
+    <p class="end-small">Have a project in mind?</p>
+    <a class="hello" id="mail" href="#">Let&#39;s<br>make it<br>move ↗</a>
+    <div class="links">
+      <a id="ig" href="#" target="_blank" rel="noopener">Instagram</a>
+      <a id="yt" href="#" target="_blank" rel="noopener">YouTube</a>
+      <span id="copy"></span>
+    </div>
+  </footer>
+
+  <!-- 메뉴 버튼 (항상 오른쪽 위) + 전체 화면 메뉴 -->
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav class="menu" id="menu" aria-hidden="true">
+    <canvas class="light" id="light3"></canvas>
+    <div class="menu-links">
+      <a href="#work" data-close><span>Work</span></a>
+      <a href="#index" data-close><span>Index</span></a>
+      <a href="#stills" data-close><span>Stills</span></a>
+      <a href="#" id="menuReel"><span>Reel</span></a>
+      <a href="#contact" data-close><span>Contact</span></a>
+    </div>
+    <div class="menu-foot"><a id="mIg" href="#" target="_blank" rel="noopener">Instagram</a><a id="mYt" href="#" target="_blank" rel="noopener">YouTube</a></div>
+  </nav>
+
+  <!-- 영상 크게 보기 창 -->
+  <div class="player" id="player" hidden>
+    <button class="close" id="closePlayer" aria-label="닫기">✕</button>
+    <video id="playerVideo" controls playsinline></video>
+  </div>
+
+  <!-- 커서 (PC에서만) -->
+  <div class="cursor" id="cursor"><span id="cursorText">View</span></div>
+
+  <script src="works.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
