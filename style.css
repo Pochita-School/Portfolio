@@ -237,3 +237,16 @@ body.menu-open .menu-links a:nth-child(3) span { transition-delay: .41s, 0s; }
 .still .meta { font: 500 12px/1 var(--wide); font-stretch: 125%; opacity: .55; white-space: nowrap; }
 @media (hover: none) { .st-ht { display: none; } .still { cursor: pointer; } .st-pic, .st-frames { filter: none; } }
 @media (max-width: 700px) { .stills-grid { grid-template-columns: 1fr; gap: 40px; } }
+
+/* ===== 화면 비율 대응: 가로는 넓고 세로가 짧은 모니터(노트북, 브라우저 툴바 포함)에서도 안 깨지게 ===== */
+/* 큰 글자는 화면 너비(vw)와 높이(vh) 중 작은 쪽에 맞춰요 */
+.title { font-size: clamp(48px, min(13.5vw, 22vh), 230px); transform: translateY(-4vh); }
+.hello { font-size: clamp(48px, min(12vw, 19vh), 210px); }
+.menu-links span { font-size: clamp(40px, min(12vw, 14vh), 200px); }
+/* 작품 카드: 높이가 화면을 넘지 않게 너비를 화면 높이로도 제한 (16:9 기준) */
+@media (min-width: 701px) {
+  .card { flex-basis: min(64vw, 1000px, calc((77vh - 140px) * 16 / 9)); }
+}
+/* 메뉴 4·5번째 링크도 순서대로 올라오게 */
+body.menu-open .menu-links a:nth-child(4) span { transition-delay: .49s, 0s; }
+body.menu-open .menu-links a:nth-child(5) span { transition-delay: .57s, 0s; }
